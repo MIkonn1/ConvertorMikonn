@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card text-center border-danger border-opacity-50">
+    <div class="card-header bg-danger bg-opacity-10 text-danger">
+        <i class="fas fa-exclamation-triangle me-2"></i>Ошибка
+    </div>
+    <div class="card-body p-5">
+        <h4 class="mb-3">Что-то пошло не так</h4>
+        <p class="text-danger mb-4">{{ message }}</p>
+        <a href="/" class="btn btn-outline-light px-4">Попробовать снова</a>
+    </div>
+</div>
+{% endblock %}

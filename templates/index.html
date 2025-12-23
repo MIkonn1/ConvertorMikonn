@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    .upload-area {
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        padding: 40px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+    }
+    .upload-area:hover, .upload-area.dragover {
+        background-color: rgba(59, 130, 246, 0.1);
+        border-color: var(--accent-color);
+    }
+    .upload-icon {
+        font-size: 3rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 15px;
+    }
+    .file-input {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card text-center">
+    <div class="card-header">
+        Загрузка видео
+    </div>
+    <div class="card-body p-4">
+        <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+            
+            <div class="upload-area mb-4" id="dropZone">
+                <input type="file" name="file" class="file-input" id="fileInput" required accept=".mp4,.avi,.mov,.mkv,.webm">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h5 class="mb-2">Перетащите файл сюда</h5>
+                <p class="text-muted small mb-0">или нажмите, чтобы выбрать</p>
+                <p class="text-primary mt-2" id="fileName"></p>
+            </div>
+
+            <div class="mb-4 text-start">
+                <label for="format" class="form-label text-muted ms-1">Формат на выходе:</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-secondary text-white"><i class="fas fa-film"></i></span>
+                    <select name="format" id="format" class="form-select">
+                        {% for fmt in formats %}
+                        <option value="{{ fmt }}">Конвертировать в {{ fmt.upper() }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3">
+                <i class="fas fa-magic me-2"></i>Начать магию
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const dropZone = document.getElementById('dropZone');
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            dropZone.classList.add('dragover');
+        }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            dropZone.classList.remove('dragover');
+        }, false);
+    });
+
+    fileInput.addEventListener('change', function() {
+        if(this.files && this.files.length > 0) {
+            fileName.textContent = "Выбран файл: " + this.files[0].name;
+            fileName.style.fontWeight = "bold";
+        }
+    });
+</script>
+{% endblock %}
